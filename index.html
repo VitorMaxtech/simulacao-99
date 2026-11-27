@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulação 99: Desperte, Colega</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="rain" aria-hidden="true"></canvas>
+
+    <div class="hud" aria-hidden="true">
+      <span id="hudLeft">SIMULAÇÃO 99</span>
+      <span id="hudRight"></span>
+    </div>
+
+    <!-- Texto para leitores de tela: o que está "escrito na chuva" -->
+    <h1 class="sr-only" id="srQuestion" aria-live="polite"></h1>
+    <p class="sr-only" id="srSay" aria-live="polite"></p>
+
+    <!-- Botões reais (invisíveis) posicionados por cima das letras desenhadas no canvas -->
+    <div class="hits" id="hits"></div>
+
+    <button class="sprite-hit" id="smithHit" type="button" hidden aria-label="Falar com o Agente Sharp"></button>
+    <button class="sprite-hit" id="rabbitHit" type="button" hidden aria-label="Seguir o coelho branco"></button>
+    <button class="sprite-hit" id="redHit" type="button" hidden aria-label="Distração de vermelho: uma notificação chamando sua atenção"></button>
+    <div class="syslog" id="syslog" aria-hidden="true"></div>
+
+    <section class="slots" id="slots" hidden role="dialog" aria-modal="true" aria-label="Máquina do Vidente"></section>
+
+    <section class="clip" id="clip" hidden role="dialog" aria-modal="true" aria-label="Filme do personagem">
+      <div class="clip__tv">
+        <div class="clip__bar"><span id="clipTitle">▶ CLIP.avi</span><span id="clipTime">00:00</span></div>
+        <canvas class="clip__screen" id="clipScreen" aria-hidden="true"></canvas>
+        <p class="sr-only" id="clipSr" aria-live="polite"></p>
+        <button class="neon-btn clip__skip" id="clipSkip" type="button">Pular ⏭</button>
+      </div>
+    </section>
+
+    <section class="room" id="room" hidden role="dialog" aria-modal="true" aria-label="Sala do Sysadmin"></section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
